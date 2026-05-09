@@ -7,7 +7,7 @@ export default class Ship {
   }
 
   hit() {
-    if (!this.isSunk()) this.hits++;
+    this.hits++;
   }
 
   isSunk() {
