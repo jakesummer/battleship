@@ -35,3 +35,26 @@ test("placeShip throws error from column going out of bounds from ship length", 
   expect(() => gameBoard.placeShip("carrier", 0, 7, "x")).toThrow(RangeError);
   expect(() => gameBoard.placeShip("carrier", 7, 0, "y")).toThrow(RangeError);
 });
+
+test("receiveAttack handles sinking ship", () => {
+  [4, 5, 6, 7, 8].forEach((col) => gameBoard.receiveAttack(1, col));
+  expect(gameBoard.ships.carrier.isSunk()).toBe(true);
+  expect(gameBoard.allShipsSunk()).toBe(false);
+});
+
+test("receiveAttack records missed shot", () => {
+  gameBoard.receiveAttack(8, 6);
+  expect(gameBoard.missedShots[0]).toEqual([8, 6]);
+});
+
+test("allShipsSunk returns true when all ships are sunk", () => {
+  const tempGB = new GameBoard();
+  Object.keys(tempGB.ships).forEach((shipName) => {
+    const ship = tempGB.ships[shipName];
+    for (let i = 0; i < ship.length; i++) {
+      tempGB.board[0][0] = shipName;
+      tempGB.receiveAttack(0, 0);
+    }
+  });
+  expect(tempGB.allShipsSunk()).toBe(true);
+});
