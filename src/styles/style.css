@@ -1,0 +1,23 @@
+body {
+  height: 100vh;
+}
+
+#game-screen {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 100%;
+}
+
+.game-board {
+  height: 80vh;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+  gap: 10px;
+}
+
+.game-board div {
+  background-color: red;
+}
