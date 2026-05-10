@@ -1,4 +1,4 @@
-import Ship from "./Ship";
+import Ship from "./Ship.js";
 
 export default class GameBoard {
   board = Array.from({ length: 10 }, () => new Array(10).fill(null));
