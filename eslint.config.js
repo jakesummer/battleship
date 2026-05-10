@@ -3,13 +3,16 @@ import globals from "globals";
 import { defineConfig } from "eslint/config";
 
 export default defineConfig([
+  js.configs.recommended,
   {
     files: ["**/*.{js,mjs,cjs}"],
     plugins: { js },
     extends: ["js/recommended"],
     languageOptions: {
-      globals: globals.browser,
-      ...globals.jest,
+      globals: {
+        ...globals.browser,
+        ...globals.jest,
+      },
     },
   },
   { files: ["**/*.js"], plugins: { js }, extends: ["js/recommended"] },
