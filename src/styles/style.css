@@ -83,7 +83,8 @@ h6 {
   --surface-2-color: #071106;
   --surface-2-color-hover: #1d361b;
   --player-color: #97cbff;
-  --player-color-dark: #405b6a;
+  --ship-color: #97cbff;
+  --ship-color-outline: #405b6a;
   --enemy-color: #faa397;
   --font:
     "JetBrains Mono", system-ui, "Segoe UI", Roboto, Helvetica, Arial,
@@ -136,8 +137,26 @@ body {
 
 .grid {
   background-color: var(--surface-2-color);
+  display: grid;
+  place-items: center;
 }
 
 #enemy-game-board .grid:hover {
   background-color: var(--surface-2-color-hover);
+}
+
+.ship {
+  background-color: var(--ship-color-outline);
+}
+
+.ship.x {
+  border-block: 1px solid var(--ship-color);
+  width: 100%;
+  height: 35%;
+}
+
+.ship.y {
+  border-inline: 1px solid var(--ship-color);
+  width: 35%;
+  height: 100%;
 }
