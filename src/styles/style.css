@@ -134,10 +134,10 @@ body {
   border: 30px solid var(--surface-2-color);
 }
 
-.game-board div {
+.grid {
   background-color: var(--surface-2-color);
 }
 
-#enemy-game-board .game-board div:hover {
+#enemy-game-board .grid:hover {
   background-color: var(--surface-2-color-hover);
 }

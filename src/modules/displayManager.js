@@ -12,6 +12,7 @@ export default (function displayManager() {
 
   const newGrid = (row, col) => {
     const grid = document.createElement("div");
+    grid.classList.add("grid");
     grid.dataset.row = row;
     grid.dataset.col = col;
 
