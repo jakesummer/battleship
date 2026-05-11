@@ -13,6 +13,7 @@ export default class GameBoard {
 
   #sunkShips = [];
 
+  hits = [];
   missedShots = [];
 
   placeShip(shipName, row, col, axis) {
@@ -40,6 +41,10 @@ export default class GameBoard {
     this.#verifyCoordinates(row, col);
 
     const shipName = this.board[row][col]?.shipName;
+
+    const targetArray = shipName ? this.hits : this.missedShots;
+    targetArray.push(`${row},${col}`);
+
     if (shipName) {
       const ship = this.ships[shipName];
 
@@ -47,7 +52,6 @@ export default class GameBoard {
       if (ship.isSunk()) this.#sunkShips.push(shipName);
       return true;
     } else {
-      this.missedShots.push(`${row},${col}`);
       return false;
     }
   }
