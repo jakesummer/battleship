@@ -49,13 +49,17 @@ test("receiveAttack records missed shot", () => {
   expect(gameBoard.missedShots[0]).toEqual("8,6");
 });
 
+test("receive attack returns null from attack that has already been made", () => {
+  expect(gameBoard.receiveAttack(8, 6)).toBeNull;
+});
+
 test("allShipsSunk returns true when all ships are sunk", () => {
   const tempGB = new GameBoard();
-  Object.keys(tempGB.ships).forEach((shipName) => {
+  Object.keys(tempGB.ships).forEach((shipName, rowIdx) => {
     const ship = tempGB.ships[shipName];
     for (let i = 0; i < ship.length; i++) {
-      tempGB.board[0][0] = { shipName, axis: "x" };
-      tempGB.receiveAttack(0, 0);
+      tempGB.board[rowIdx][i] = { shipName, axis: "x" };
+      tempGB.receiveAttack(rowIdx, i);
     }
   });
   expect(tempGB.allShipsSunk()).toBe(true);

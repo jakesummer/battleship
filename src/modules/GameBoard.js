@@ -36,9 +36,9 @@ export default class GameBoard {
     }
   }
 
-  // Return true if attack hit ship, false if attack was missed
+  // Return true if attack hit ship, false if attack was missed, or null if attack was unsuccessful
   receiveAttack(row, col) {
-    this.#verifyCoordinates(row, col);
+    if (!this.#verifyCoordinates(row, col)) return null;
 
     const shipName = this.board[row][col]?.shipName;
 
@@ -62,7 +62,9 @@ export default class GameBoard {
   }
 
   #verifyCoordinates(row, col) {
-    if (row > 9 || row < 0 || col > 9 || row < 0)
-      throw new RangeError("Coordinates out of range!");
+    if (row > 9 || row < 0 || col > 9 || col < 0) return false;
+    if (this.missedShots.includes(`${row},${col}`)) return false;
+    if (this.hits.includes(`${row},${col}`)) return false;
+    return true;
   }
 }
