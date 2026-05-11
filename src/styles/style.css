@@ -77,9 +77,23 @@ h6 {
 }
 
 :root {
+  --surface-0-color: #0c160a;
+  --surface-1-color: #141e12;
+  --surface-1-color-outline: #3b4c37;
+  --surface-2-color: #071106;
+  --surface-2-color-hover: #1d361b;
+  --player-color: #97cbff;
+  --player-color-dark: #405b6a;
+  --enemy-color: #faa397;
   --font:
     "JetBrains Mono", system-ui, "Segoe UI", Roboto, Helvetica, Arial,
     sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+body {
+  height: 100vh;
+  background-color: var(--surface-0-color);
+  font-family: var(--font);
 }
 
 #game-screen {
@@ -89,15 +103,41 @@ h6 {
   height: 100%;
 }
 
+#player-game-board,
+#enemy-game-board {
+  background-color: var(--surface-1-color);
+  padding: 1.5rem 2rem;
+  border: 1.5px solid var(--surface-1-color-outline);
+}
+
+#game-screen h1 {
+  font-size: 1.5rem;
+  margin-bottom: 0.7rem;
+}
+
+#player-game-board h1 {
+  color: var(--player-color);
+}
+
+#enemy-game-board h1 {
+  color: var(--enemy-color);
+}
+
 .game-board {
-  height: 80vh;
+  height: 75vh;
   aspect-ratio: 1 / 1;
   display: grid;
   grid-template-columns: repeat(10, 1fr);
   grid-template-rows: repeat(10, 1fr);
-  gap: 10px;
+  gap: 1.5px;
+  padding: 1.5px;
+  border: 30px solid var(--surface-2-color);
 }
 
 .game-board div {
-  background-color: red;
+  background-color: var(--surface-2-color);
+}
+
+#enemy-game-board .game-board div:hover {
+  background-color: var(--surface-2-color-hover);
 }
