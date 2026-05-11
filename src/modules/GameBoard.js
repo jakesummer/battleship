@@ -47,7 +47,7 @@ export default class GameBoard {
       if (ship.isSunk()) this.#sunkShips.push(shipName);
       return true;
     } else {
-      this.missedShots.push([row, col]);
+      this.missedShots.push(`${row},${col}`);
       return false;
     }
   }

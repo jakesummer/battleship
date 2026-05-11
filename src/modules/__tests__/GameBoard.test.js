@@ -46,7 +46,7 @@ test("receiveAttack handles sinking ship", () => {
 
 test("receiveAttack records missed shot", () => {
   gameBoard.receiveAttack(8, 6);
-  expect(gameBoard.missedShots[0]).toEqual([8, 6]);
+  expect(gameBoard.missedShots[0]).toEqual("8,6");
 });
 
 test("allShipsSunk returns true when all ships are sunk", () => {
