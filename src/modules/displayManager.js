@@ -20,18 +20,17 @@ export default (function displayManager() {
   };
 
   const renderPlayerBoard = () => {
-    console.log(playerBoardDiv);
-    playerBoard.board.forEach((row) => {
-      row.forEach((col) => {
-        playerBoardDiv.appendChild(newGrid(row, col));
+    playerBoard.board.forEach((row, rowIdx) => {
+      row.forEach((col, colIdx) => {
+        playerBoardDiv.appendChild(newGrid(rowIdx, colIdx));
       });
     });
   };
 
   const renderEnemyBoard = () => {
-    enemyBoard.board.forEach((row) => {
-      row.forEach((col) => {
-        enemyBoardDiv.appendChild(newGrid(row, col));
+    enemyBoard.board.forEach((row, rowIdx) => {
+      row.forEach((col, colIdx) => {
+        enemyBoardDiv.appendChild(newGrid(rowIdx, colIdx));
       });
     });
   };
