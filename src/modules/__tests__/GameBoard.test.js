@@ -13,13 +13,15 @@ test("board is a 10x10 grid with all values initially set to 'null'", () => {
 test("placeShip('carrier', 1, 4, 'x') places the carrier at row 1, column 4 on the x axis", () => {
   gameBoard.placeShip("carrier", 1, 4, "x");
   [4, 5, 6, 7, 8].forEach((col) =>
-    expect(gameBoard.board[1][col]).toBe("carrier"),
+    expect(gameBoard.board[1][col].shipName).toBe("carrier"),
   );
 });
 
 test("placeShip('cruiser', 5, 3, 'y') places the cruiser at row 5, column 3 on the y axis", () => {
   gameBoard.placeShip("cruiser", 5, 3, "y");
-  [5, 6, 7].forEach((row) => expect(gameBoard.board[row][3]).toBe("cruiser"));
+  [5, 6, 7].forEach((row) =>
+    expect(gameBoard.board[row][3].shipName).toBe("cruiser"),
+  );
 });
 
 test("placeShip throws error from invalid ship name", () => {
@@ -52,7 +54,7 @@ test("allShipsSunk returns true when all ships are sunk", () => {
   Object.keys(tempGB.ships).forEach((shipName) => {
     const ship = tempGB.ships[shipName];
     for (let i = 0; i < ship.length; i++) {
-      tempGB.board[0][0] = shipName;
+      tempGB.board[0][0] = { shipName, axis: "x" };
       tempGB.receiveAttack(0, 0);
     }
   });

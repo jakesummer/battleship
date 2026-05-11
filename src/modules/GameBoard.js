@@ -31,7 +31,7 @@ export default class GameBoard {
       if (currRow > 9 || currCol > 9)
         throw new RangeError("Ship placement out of range!");
 
-      this.board[currRow][currCol] = shipName;
+      this.board[currRow][currCol] = { shipName, axis };
     }
   }
 
@@ -39,7 +39,7 @@ export default class GameBoard {
   receiveAttack(row, col) {
     this.#verifyCoordinates(row, col);
 
-    const shipName = this.board[row][col];
+    const shipName = this.board[row][col]?.shipName;
     if (shipName) {
       const ship = this.ships[shipName];
 
