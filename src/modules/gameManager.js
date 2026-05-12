@@ -1,27 +1,23 @@
 import Player from "./Player.js";
 
 export default (function gameManager() {
-  const player = new Player("player");
-  const playerBoard = player.gameBoard;
+  const human = new Player("human");
+  const humanBoard = human.gameBoard;
   const enemy = new Player("enemy");
   const enemyBoard = enemy.gameBoard;
 
-  let currentPlayer = player;
+  let currentPlayer = human;
 
   const getRandomGridCoords = () => {
     return Math.floor(Math.random() * (9 - 0 + 1)) + 0;
   };
 
-  const getCurrentPlayer = () => {
-    return currentPlayer === player ? "player" : "enemy";
-  };
-
   const changeCurrentPlayer = () => {
-    currentPlayer = getCurrentPlayer() === "player" ? enemy : player;
+    currentPlayer = currentPlayer === human ? enemy : human;
   };
 
-  const playerTurn = (row, col) => {
-    if (getCurrentPlayer() !== "player") return null;
+  const humanTurn = (row, col) => {
+    if (currentPlayer !== human) return null;
 
     const result = enemyBoard.receiveAttack(row, col);
     if (result === null) return null;
@@ -32,7 +28,7 @@ export default (function gameManager() {
   };
 
   const enemyTurn = async () => {
-    if (getCurrentPlayer() !== "enemy") return null;
+    if (currentPlayer !== enemy) return null;
 
     const timeout = (Math.random() * (2.5 - 0.5) + 0.5) * 1000;
     await new Promise((res) => setTimeout(res, timeout));
@@ -41,7 +37,7 @@ export default (function gameManager() {
     do {
       row = getRandomGridCoords();
       col = getRandomGridCoords();
-      result = playerBoard.receiveAttack(row, col);
+      result = humanBoard.receiveAttack(row, col);
     } while (result === null);
 
     changeCurrentPlayer();
@@ -49,10 +45,10 @@ export default (function gameManager() {
   };
 
   return {
-    getCurrentPlayer,
-    playerTurn,
+    humanTurn,
     enemyTurn,
-    playerBoard,
+    currentPlayer,
+    humanBoard,
     enemyBoard,
   };
 })();

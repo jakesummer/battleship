@@ -82,7 +82,7 @@ h6 {
   --surface-1-color-outline: #3b4c37;
   --surface-2-color: #071106;
   --surface-2-color-hover: #1d361b;
-  --player-color: #97cbff;
+  --human-color: #97cbff;
   --ship-color: #97cbff;
   --ship-color-outline: #405b6a;
   --enemy-color: #faa397;
@@ -107,7 +107,7 @@ body {
   height: 100%;
 }
 
-#player-game-board,
+#human-game-board,
 #enemy-game-board {
   background-color: var(--surface-1-color);
   padding: 1.5rem 2rem;
@@ -119,8 +119,8 @@ body {
   margin-bottom: 0.7rem;
 }
 
-#player-game-board h1 {
-  color: var(--player-color);
+#human-game-board h1 {
+  color: var(--human-color);
 }
 
 #enemy-game-board h1 {

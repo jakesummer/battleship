@@ -2,17 +2,15 @@ import gameManger from "./gameManager.js";
 
 export default (function displayManager() {
   // DOM elements
-  const playerBoardDiv = document.querySelector(
-    "#player-game-board .game-board",
-  );
+  const humanBoardDiv = document.querySelector("#human-game-board .game-board");
   const enemyBoardDiv = document.querySelector("#enemy-game-board .game-board");
 
-  const playerBoard = gameManger.playerBoard;
+  const humanBoard = gameManger.humanBoard;
   const enemyBoard = gameManger.enemyBoard;
 
   // Temp code for pre determined coordinates of ships
-  playerBoard.placeShip("carrier", 0, 0, "x");
-  playerBoard.placeShip("battleship", 5, 5, "y");
+  humanBoard.placeShip("carrier", 0, 0, "x");
+  humanBoard.placeShip("battleship", 5, 5, "y");
   enemyBoard.placeShip("carrier", 0, 0, "x");
   enemyBoard.placeShip("battleship", 5, 5, "y");
 
@@ -22,7 +20,7 @@ export default (function displayManager() {
 
       const row = e.target.dataset.row;
       const col = e.target.dataset.col;
-      const result = gameManger.playerTurn(row, col);
+      const result = gameManger.humanTurn(row, col);
       if (result === null) return;
 
       updateGrid("enemy", result, row, col);
@@ -32,7 +30,7 @@ export default (function displayManager() {
 
   const handleEnemyTurn = async () => {
     const { result, row, col } = await gameManger.enemyTurn();
-    updateGrid("player", result, row, col);
+    updateGrid("human", result, row, col);
   };
 
   const updateGrid = (player, result, row, col) => {
@@ -59,11 +57,11 @@ export default (function displayManager() {
     return grid;
   };
 
-  const renderPlayerBoard = () => {
-    playerBoard.board.forEach((row, rowIdx) => {
+  const renderHumanBoard = () => {
+    humanBoard.board.forEach((row, rowIdx) => {
       row.forEach((col, colIdx) => {
-        playerBoardDiv.appendChild(
-          newGrid(rowIdx, colIdx, playerBoard.board[rowIdx][colIdx]),
+        humanBoardDiv.appendChild(
+          newGrid(rowIdx, colIdx, humanBoard.board[rowIdx][colIdx]),
         );
       });
     });
@@ -77,5 +75,5 @@ export default (function displayManager() {
     });
   };
 
-  return { init, renderPlayerBoard, renderEnemyBoard };
+  return { init, renderHumanBoard, renderEnemyBoard };
 })();
