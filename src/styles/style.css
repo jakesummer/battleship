@@ -99,6 +99,10 @@ body {
   height: 100vh;
   background-color: var(--surface-0-color);
   font-family: var(--font);
+  background-image:
+    linear-gradient(to right, var(--surface-1-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--surface-1-color) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 #game-status {
