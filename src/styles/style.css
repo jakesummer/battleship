@@ -90,8 +90,8 @@ h6 {
   --hit-color: #7f0b0c;
   --hit-color-light: #d3988f;
   --font:
-    "JetBrains Mono", system-ui, "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    "JetBrains Mono", monospace, system-ui, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 }
 
 body {
