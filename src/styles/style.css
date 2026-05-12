@@ -135,13 +135,30 @@ body {
   grid-template-rows: repeat(10, 1fr);
   gap: 1.5px;
   padding: 1.5px;
-  border: 30px solid var(--surface-2-color);
 }
 
 .grid {
-  background-color: var(--surface-2-color);
   display: grid;
   place-items: center;
+}
+
+#human-game-board .game-board {
+  border: 30px solid var(--surface-2-color);
+  outline: 1.5px solid var(--surface-1-color);
+}
+
+#human-game-board .grid {
+  background-color: var(--surface-2-color);
+}
+
+#enemy-game-board .grid {
+  background-color: var(--surface-1-color);
+}
+
+#enemy-game-board .game-board {
+  background-color: var(--surface-1-color-outline);
+  border: 30px solid var(--surface-1-color);
+  outline: 1px solid var(--surface-1-color-outline);
 }
 
 #enemy-game-board .grid:hover {
