@@ -17,6 +17,22 @@ export default (function displayManager() {
 
   let typedStatus = null;
 
+  const newGrid = (row, col, val = null) => {
+    const grid = document.createElement("div");
+    grid.classList.add("grid");
+    grid.dataset.row = row;
+    grid.dataset.col = col;
+
+    if (val !== null) {
+      const ship = document.createElement("div");
+      ship.classList.add("ship");
+      ship.classList.add(val.axis);
+      grid.appendChild(ship);
+    }
+
+    return grid;
+  };
+
   const updateStatusText = (text) => {
     return new Promise((resolve) => {
       if (typedStatus) typedStatus.destroy();
@@ -28,6 +44,17 @@ export default (function displayManager() {
         onComplete: () => setTimeout(resolve, 1000),
       });
     });
+  };
+
+  const updateGrid = async (player, result, row, col) => {
+    const grid = document.querySelector(
+      `#${player}-game-board [data-row="${row}"][data-col="${col}"]`,
+    );
+
+    const status = result ? "hit" : "miss";
+
+    grid.classList.add(status);
+    await updateStatusText(`${status}!`);
   };
 
   const init = () => {
@@ -57,33 +84,6 @@ export default (function displayManager() {
     const { result, row, col } = await gameManger.enemyTurn();
     await updateGrid("human", result, row, col);
     updateStatusText("Awaiting Attack...");
-  };
-
-  const updateGrid = async (player, result, row, col) => {
-    const grid = document.querySelector(
-      `#${player}-game-board [data-row="${row}"][data-col="${col}"]`,
-    );
-
-    const status = result ? "hit" : "miss";
-
-    grid.classList.add(status);
-    await updateStatusText(`${status}!`);
-  };
-
-  const newGrid = (row, col, val = null) => {
-    const grid = document.createElement("div");
-    grid.classList.add("grid");
-    grid.dataset.row = row;
-    grid.dataset.col = col;
-
-    if (val !== null) {
-      const ship = document.createElement("div");
-      ship.classList.add("ship");
-      ship.classList.add(val.axis);
-      grid.appendChild(ship);
-    }
-
-    return grid;
   };
 
   const renderHumanBoard = () => {
