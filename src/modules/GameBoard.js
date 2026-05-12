@@ -43,7 +43,6 @@ export default class GameBoard {
     }
   }
 
-  // Return true if attack hit ship, false if attack was missed, or null if attack was unsuccessful
   receiveAttack(row, col) {
     if (!this.#verifyCoordinates(row, col)) return null;
 
@@ -56,7 +55,10 @@ export default class GameBoard {
       const ship = this.ships[shipName];
 
       ship.hit();
+      let sunk = false;
+
       if (ship.isSunk()) {
+        sunk = true;
         const coords = this.#getCoordsOfShip(shipName);
         this.sunkShips.push({
           shipName,
@@ -64,10 +66,9 @@ export default class GameBoard {
           axis: this.board[row][col].axis,
         });
       }
-      return true;
-    } else {
-      return false;
+      return { hit: true, sunk, shipName };
     }
+    return { hit: false, sunk: false };
   }
 
   allShipsSunk() {

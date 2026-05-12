@@ -51,7 +51,7 @@ export default (function displayManager() {
       `#${player}-game-board [data-row="${row}"][data-col="${col}"]`,
     );
 
-    const status = result ? "hit" : "miss";
+    const status = result.hit ? "hit" : "miss";
 
     grid.classList.add(status);
     await updateStatusText(`${status}!`);
