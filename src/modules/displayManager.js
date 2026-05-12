@@ -13,6 +13,35 @@ export default (function displayManager() {
   // Temp code for pre determined coordinates of ships
   playerBoard.placeShip("carrier", 0, 0, "x");
   playerBoard.placeShip("battleship", 5, 5, "y");
+  enemyBoard.placeShip("carrier", 0, 0, "x");
+  enemyBoard.placeShip("battleship", 5, 5, "y");
+
+  const init = () => {
+    enemyBoardDiv.addEventListener("click", (e) => {
+      if (!e.target.classList.contains("grid")) return;
+
+      const row = e.target.dataset.row;
+      const col = e.target.dataset.col;
+      const result = gameManger.playerTurn(row, col);
+      if (result === null) return;
+
+      updateGrid("enemy", result, row, col);
+      handleEnemyTurn();
+    });
+  };
+
+  const handleEnemyTurn = async () => {
+    const { result, row, col } = await gameManger.enemyTurn();
+    updateGrid("player", result, row, col);
+  };
+
+  const updateGrid = (player, result, row, col) => {
+    const grid = document.querySelector(
+      `#${player}-game-board [data-row="${row}"][data-col="${col}"]`,
+    );
+    if (result === false) grid.classList.add("miss");
+    else if (result === true) grid.classList.add("hit");
+  };
 
   const newGrid = (row, col, val = null) => {
     const grid = document.createElement("div");
@@ -48,5 +77,5 @@ export default (function displayManager() {
     });
   };
 
-  return { renderPlayerBoard, renderEnemyBoard };
+  return { init, renderPlayerBoard, renderEnemyBoard };
 })();

@@ -86,6 +86,9 @@ h6 {
   --ship-color: #97cbff;
   --ship-color-outline: #405b6a;
   --enemy-color: #faa397;
+  --miss-color: #465243;
+  --hit-color: #7f0b0c;
+  --hit-color-light: #d3988f;
   --font:
     "JetBrains Mono", system-ui, "Segoe UI", Roboto, Helvetica, Arial,
     sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
@@ -159,4 +162,31 @@ body {
   border-inline: 1px solid var(--ship-color);
   width: 35%;
   height: 100%;
+}
+
+.grid {
+  position: relative;
+}
+
+.miss::after,
+.hit::after {
+  content: "";
+  position: absolute;
+}
+
+.miss::after {
+  width: 25%;
+  height: 25%;
+  background-color: var(--miss-color);
+  border-radius: 50%;
+}
+
+.hit::after {
+  width: 30%;
+  height: 30%;
+  background-color: var(--hit-color);
+  border: 1px solid var(--hit-color-light);
+  --webkit-box-shadow: 0px 0px 21px 6px rgba(211, 152, 143, 0.4);
+  --moz-box-shadow: 0px 0px 21px 6px rgba(211, 152, 143, 0.4);
+  box-shadow: 0px 0px 21px 6px rgba(211, 152, 143, 0.4);
 }
