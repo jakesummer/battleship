@@ -35,7 +35,11 @@ test("placeShip throws error from invalid row/column", () => {
 
 test("placeShip throws error from column going out of bounds from ship length", () => {
   expect(() => gameBoard.placeShip("carrier", 0, 7, "x")).toThrow(RangeError);
-  expect(() => gameBoard.placeShip("carrier", 7, 0, "y")).toThrow(RangeError);
+  [7, 8, 9].forEach((val) => expect(gameBoard.board[0][val]).toBeNull());
+});
+
+test("placeShip throws error from placing ship on other ship", () => {
+  expect(() => gameBoard.placeShip("carrier", 1, 4, "x")).toThrow(Error);
 });
 
 test("receiveAttack handles sinking ship", () => {

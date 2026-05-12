@@ -32,6 +32,13 @@ export default class GameBoard {
       if (currRow > 9 || currCol > 9)
         throw new RangeError("Ship placement out of range!");
 
+      if (this.board[currRow][currCol])
+        throw new Error(`Ship already placed at [${currRow},${currCol}]`);
+    }
+
+    for (let i = 0; i < ship.length; i++) {
+      const currRow = row + i * rowStep;
+      const currCol = col + i * colStep;
       this.board[currRow][currCol] = { shipName, axis };
     }
   }
