@@ -180,7 +180,7 @@ body {
   outline: 1px solid var(--surface-1-color-outline);
 }
 
-#enemy-game-board .grid:hover {
+#enemy-game-board .grid:not(.hit):not(.miss):hover {
   background-color: var(--surface-2-color-hover);
 }
 

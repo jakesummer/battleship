@@ -85,12 +85,13 @@ export default (function displayManager() {
 
     let isProcessing = false;
     enemyBoardDiv.addEventListener("click", async (e) => {
-      if (!e.target.classList.contains("grid") || isProcessing) return;
+      const grid = e.target;
+      if (grid.matches(":not(.grid), .hit, .miss") || isProcessing) return;
 
       isProcessing = true;
 
       await updateStatusText("Attacking Enemy Waters...");
-      const { row, col } = e.target.dataset;
+      const { row, col } = grid.dataset;
       const result = gameManger.humanTurn(row, col);
 
       if (result !== null) {
