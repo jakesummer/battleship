@@ -10,9 +10,9 @@ export default (function displayManager() {
   const enemyBoard = gameManger.enemyBoard;
 
   // Temp code for pre determined coordinates of ships
-  humanBoard.placeShip("carrier", 0, 0, "x");
+  humanBoard.placeShip("destroyer", 0, 0, "x");
   humanBoard.placeShip("battleship", 5, 5, "y");
-  enemyBoard.placeShip("carrier", 0, 0, "x");
+  enemyBoard.placeShip("destroyer", 0, 0, "x");
   enemyBoard.placeShip("battleship", 5, 5, "y");
 
   let typedStatus = null;
@@ -46,15 +46,38 @@ export default (function displayManager() {
     });
   };
 
-  const updateGrid = async (player, result, row, col) => {
+  const updateGrid = async (player, result, row, col, axis = null) => {
     const grid = document.querySelector(
       `#${player}-game-board [data-row="${row}"][data-col="${col}"]`,
     );
 
-    const status = result.hit ? "hit" : "miss";
+    if (result.sunk) {
+      grid.classList.add("hit");
+      grid.classList.add("sunk");
+      if (player === "enemy") {
+        const shipDiv = document.createElement("div");
+        shipDiv.classList.add("ship");
+        shipDiv.classList.add(axis);
+        grid.appendChild(shipDiv);
+      }
+    } else {
+      const status = result.hit ? "hit" : "miss";
 
-    grid.classList.add(status);
-    await updateStatusText(`${status}!`);
+      grid.classList.add(status);
+      await updateStatusText(`${status}!`);
+    }
+  };
+
+  const handleSunkShip = (player, result) => {
+    const board = player === "human" ? humanBoard : enemyBoard;
+    const sunkShipObj = board.sunkShips.find(
+      (obj) => obj.shipName === result.shipName,
+    );
+
+    sunkShipObj.coords.forEach((coord) => {
+      let [row, col] = coord.split(",").map(Number);
+      updateGrid(player, result, row, col, sunkShipObj.axis);
+    });
   };
 
   const init = () => {
@@ -71,7 +94,12 @@ export default (function displayManager() {
       const result = gameManger.humanTurn(row, col);
 
       if (result !== null) {
-        await updateGrid("enemy", result, row, col);
+        if (result.sunk) {
+          handleSunkShip("enemy", result);
+          await updateStatusText(`Enemy ${result.shipName} sunk!`);
+        } else {
+          await updateGrid("enemy", result, row, col);
+        }
         await handleEnemyTurn();
       }
 
@@ -81,8 +109,15 @@ export default (function displayManager() {
 
   const handleEnemyTurn = async () => {
     await updateStatusText("Incoming Attack...");
+
     const { result, row, col } = await gameManger.enemyTurn();
-    await updateGrid("human", result, row, col);
+    if (result.sunk) {
+      handleSunkShip("human", result);
+      await updateStatusText(`Your ${result.shipName} has sunk!`);
+    } else {
+      await updateGrid("human", result, row, col);
+    }
+
     updateStatusText("Awaiting Attack...");
   };
 
