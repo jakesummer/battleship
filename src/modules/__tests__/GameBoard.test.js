@@ -44,6 +44,17 @@ test("receiveAttack handles sinking ship", () => {
   expect(gameBoard.allShipsSunk()).toBe(false);
 });
 
+test("sunkShips contains correct info", () => {
+  const tempGB = new GameBoard();
+  tempGB.placeShip("carrier", 1, 4, "x");
+  [4, 5, 6, 7, 8].forEach((col) => tempGB.receiveAttack(1, col));
+  expect(tempGB.sunkShips[0]).toEqual({
+    shipName: "carrier",
+    coords: ["1,4", "1,5", "1,6", "1,7", "1,8"],
+    axis: "x",
+  });
+});
+
 test("receiveAttack records missed shot", () => {
   gameBoard.receiveAttack(8, 6);
   expect(gameBoard.missedShots[0]).toEqual("8,6");

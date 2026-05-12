@@ -11,7 +11,7 @@ export default class GameBoard {
     destroyer: new Ship(2),
   };
 
-  #sunkShips = [];
+  sunkShips = [];
 
   hits = [];
   missedShots = [];
@@ -43,13 +43,20 @@ export default class GameBoard {
     const shipName = this.board[row][col]?.shipName;
 
     const targetArray = shipName ? this.hits : this.missedShots;
-    targetArray.push(`${row},${col}`);
+    targetArray.push(this.#coords(row, col));
 
     if (shipName) {
       const ship = this.ships[shipName];
 
       ship.hit();
-      if (ship.isSunk()) this.#sunkShips.push(shipName);
+      if (ship.isSunk()) {
+        const coords = this.#getCoordsOfShip(shipName);
+        this.sunkShips.push({
+          shipName,
+          coords,
+          axis: this.board[row][col].axis,
+        });
+      }
       return true;
     } else {
       return false;
@@ -57,14 +64,29 @@ export default class GameBoard {
   }
 
   allShipsSunk() {
-    if (Object.keys(this.ships).length === this.#sunkShips.length) return true;
+    if (Object.keys(this.ships).length === this.sunkShips.length) return true;
     return false;
+  }
+
+  #coords(row, col) {
+    return `${row},${col}`;
   }
 
   #verifyCoordinates(row, col) {
     if (row > 9 || row < 0 || col > 9 || col < 0) return false;
-    if (this.missedShots.includes(`${row},${col}`)) return false;
-    if (this.hits.includes(`${row},${col}`)) return false;
+    if (this.missedShots.includes(this.#coords(row, col))) return false;
+    if (this.hits.includes(this.#coords(row, col))) return false;
     return true;
+  }
+
+  #getCoordsOfShip(shipName) {
+    const coords = [];
+    this.board.forEach((row, rowIdx) => {
+      row.forEach((col, colIdx) => {
+        if (col?.shipName === shipName)
+          coords.push(this.#coords(rowIdx, colIdx));
+      });
+    });
+    return coords;
   }
 }
