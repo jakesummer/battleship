@@ -1,4 +1,5 @@
 import gameManger from "./gameManager.js";
+import Typed from "typed.js";
 
 export default (function displayManager() {
   // DOM elements
@@ -14,31 +15,59 @@ export default (function displayManager() {
   enemyBoard.placeShip("carrier", 0, 0, "x");
   enemyBoard.placeShip("battleship", 5, 5, "y");
 
+  let typedStatus = null;
+
+  const updateStatusText = (text) => {
+    return new Promise((resolve) => {
+      if (typedStatus) typedStatus.destroy();
+
+      typedStatus = new Typed("#status-text", {
+        strings: [`${text}`],
+        typeSpeed: 20,
+        showCursor: false,
+        onComplete: () => setTimeout(resolve, 1000),
+      });
+    });
+  };
+
   const init = () => {
-    enemyBoardDiv.addEventListener("click", (e) => {
-      if (!e.target.classList.contains("grid")) return;
+    updateStatusText("Awaiting Attack...");
 
-      const row = e.target.dataset.row;
-      const col = e.target.dataset.col;
+    let isProcessing = false;
+    enemyBoardDiv.addEventListener("click", async (e) => {
+      if (!e.target.classList.contains("grid") || isProcessing) return;
+
+      isProcessing = true;
+
+      await updateStatusText("Attacking Enemy Waters...");
+      const { row, col } = e.target.dataset;
       const result = gameManger.humanTurn(row, col);
-      if (result === null) return;
 
-      updateGrid("enemy", result, row, col);
-      handleEnemyTurn();
+      if (result !== null) {
+        await updateGrid("enemy", result, row, col);
+        await handleEnemyTurn();
+      }
+
+      isProcessing = false;
     });
   };
 
   const handleEnemyTurn = async () => {
+    await updateStatusText("Incoming Attack...");
     const { result, row, col } = await gameManger.enemyTurn();
-    updateGrid("human", result, row, col);
+    await updateGrid("human", result, row, col);
+    updateStatusText("Awaiting Attack...");
   };
 
-  const updateGrid = (player, result, row, col) => {
+  const updateGrid = async (player, result, row, col) => {
     const grid = document.querySelector(
       `#${player}-game-board [data-row="${row}"][data-col="${col}"]`,
     );
-    if (result === false) grid.classList.add("miss");
-    else if (result === true) grid.classList.add("hit");
+
+    const status = result ? "hit" : "miss";
+
+    grid.classList.add(status);
+    await updateStatusText(`${status}!`);
   };
 
   const newGrid = (row, col, val = null) => {

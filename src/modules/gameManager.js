@@ -30,8 +30,8 @@ export default (function gameManager() {
   const enemyTurn = async () => {
     if (currentPlayer !== enemy) return null;
 
-    const timeout = (Math.random() * (2.5 - 0.5) + 0.5) * 1000;
-    await new Promise((res) => setTimeout(res, timeout));
+    const ms = Math.floor(Math.random() * 500) + 500;
+    await new Promise((res) => setTimeout(res, ms));
 
     let row, col, result;
     do {
