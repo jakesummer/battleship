@@ -51,7 +51,9 @@ export default (function displayManager() {
     });
   };
 
-  const updateGrid = async (player, result, row, col, axis = null) => {
+  const updateGrid = async (result, row, col, axis = null) => {
+    const player =
+      gameManger.getCurrentPlayer() === "human" ? "enemy" : "human";
     const grid = document.querySelector(
       `#${player}-game-board [data-row="${row}"][data-col="${col}"]`,
     );
@@ -73,7 +75,8 @@ export default (function displayManager() {
     }
   };
 
-  const checkGameOver = (player) => {
+  const checkGameOver = () => {
+    const player = gameManger.getCurrentPlayer();
     const board = player === "human" ? enemyBoard : humanBoard;
     if (board.allShipsSunk()) {
       isGameOver = true;
@@ -89,15 +92,16 @@ export default (function displayManager() {
     }
   };
 
-  const handleSunkShip = (sunkPlayer, result) => {
-    const board = sunkPlayer === "human" ? humanBoard : enemyBoard;
+  const handleSunkShip = (result) => {
+    const board =
+      gameManger.getCurrentPlayer() === "human" ? enemyBoard : humanBoard;
     const sunkShipObj = board.sunkShips.find(
       (obj) => obj.shipName === result.shipName,
     );
 
     sunkShipObj.coords.forEach((coord) => {
       let [row, col] = coord.split(",").map(Number);
-      updateGrid(sunkPlayer, result, row, col, sunkShipObj.axis);
+      updateGrid(result, row, col, sunkShipObj.axis);
     });
   };
 
@@ -122,12 +126,14 @@ export default (function displayManager() {
 
       if (result !== null) {
         if (result.sunk) {
-          handleSunkShip("enemy", result);
+          handleSunkShip(result);
           await updateStatusText(`Enemy ${result.shipName} sunk!`);
-          checkGameOver("human");
+          checkGameOver();
         } else {
-          await updateGrid("enemy", result, row, col);
+          await updateGrid(result, row, col);
         }
+
+        gameManger.changeCurrentPlayer();
         await handleEnemyTurn();
       }
 
@@ -144,13 +150,14 @@ export default (function displayManager() {
 
     const { result, row, col } = await gameManger.enemyTurn();
     if (result.sunk) {
-      handleSunkShip("human", result);
+      handleSunkShip(result);
       await updateStatusText(`Your ${result.shipName} has sunk!`);
-      checkGameOver("enemy");
+      checkGameOver();
     } else {
-      await updateGrid("human", result, row, col);
+      await updateGrid(result, row, col);
     }
 
+    gameManger.changeCurrentPlayer();
     updateStatusText("Awaiting Attack...");
   };
 

@@ -16,13 +16,15 @@ export default (function gameManager() {
     currentPlayer = currentPlayer === human ? enemy : human;
   };
 
+  const getCurrentPlayer = () => {
+    return currentPlayer === human ? "human" : "enemy";
+  };
+
   const humanTurn = (row, col) => {
     if (currentPlayer !== human) return null;
 
     const result = enemyBoard.receiveAttack(row, col);
     if (result === null) return null;
-
-    changeCurrentPlayer();
 
     return result;
   };
@@ -40,14 +42,14 @@ export default (function gameManager() {
       result = humanBoard.receiveAttack(row, col);
     } while (result === null);
 
-    changeCurrentPlayer();
     return { result, row, col };
   };
 
   return {
+    changeCurrentPlayer,
+    getCurrentPlayer,
     humanTurn,
     enemyTurn,
-    currentPlayer,
     humanBoard,
     enemyBoard,
   };
