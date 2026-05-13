@@ -70,11 +70,15 @@ test("receive attack returns null from attack that has already been made", () =>
 
 test("allShipsSunk returns true when all ships are sunk", () => {
   const tempGB = new GameBoard();
-  Object.keys(tempGB.ships).forEach((shipName, rowIdx) => {
+  const shipNames = Object.keys(tempGB.ships);
+  shipNames.forEach((shipName, idx) => {
+    tempGB.placeShip(shipName, idx, 0, "x");
+  });
+
+  shipNames.forEach((shipName, rowIdx) => {
     const ship = tempGB.ships[shipName];
-    for (let i = 0; i < ship.length; i++) {
-      tempGB.board[rowIdx][i] = { shipName, axis: "x" };
-      tempGB.receiveAttack(rowIdx, i);
+    for (let colIdx = 0; colIdx < ship.length; colIdx++) {
+      tempGB.receiveAttack(rowIdx, colIdx);
     }
   });
   expect(tempGB.allShipsSunk()).toBe(true);
