@@ -33,26 +33,26 @@
   place-items: center;
 }
 
-#human-game-board .game-board {
+.inactive-board.game-board {
   border: 30px solid var(--surface-2-color);
   outline: 1.5px solid var(--surface-1-color);
 }
 
-#human-game-board .grid {
-  background-color: var(--surface-2-color);
-}
-
-#enemy-game-board .grid {
-  background-color: var(--surface-1-color);
-}
-
-#enemy-game-board .game-board {
+.active-board.game-board {
   background-color: var(--surface-1-color-outline);
   border: 30px solid var(--surface-1-color);
   outline: 1px solid var(--surface-1-color-outline);
 }
 
-#enemy-game-board .grid:not(.hit):not(.miss):hover {
+.inactive-board .grid {
+  background-color: var(--surface-2-color);
+}
+
+.active-board .grid {
+  background-color: var(--surface-1-color);
+}
+
+.active-board .grid:not(.hit):not(.miss):hover {
   background-color: var(--surface-2-color-hover);
 }
 
