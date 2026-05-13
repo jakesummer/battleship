@@ -1,0 +1,83 @@
+#end-dialog::backdrop {
+  backdrop-filter: blur(4px);
+}
+
+#end-dialog[open] {
+  background-color: var(--surface-3-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 3rem 2rem;
+  border: 4px solid;
+  border-radius: 3px;
+}
+
+#end-icon {
+  width: 6rem;
+}
+
+#end-text {
+  font-size: 3rem;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+#play-again-btn {
+  width: 25rem;
+  height: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8ch;
+  font-weight: 900;
+  border: none;
+  outline: none;
+}
+
+#play-again-btn:hover {
+  cursor: pointer;
+}
+
+#end-dialog[open].win {
+  border-color: var(--primary-color-light);
+  box-shadow: 0px 0px 22px 0px
+    color-mix(in srgb, var(--primary-color), transparent 10%);
+}
+
+#end-dialog[open].win #end-text {
+  color: var(--primary-color-light);
+  fill: var(--primary-color-light);
+}
+
+#end-dialog[open].win #play-again-btn {
+  background-color: var(--primary-color);
+}
+
+#end-dialog[open].win #play-again-btn:hover {
+  background-color: var(--primary-color-light);
+}
+
+#end-dialog[open].lose {
+  border-color: var(--lose-color-light);
+  box-shadow: 0px 0px 30px 0px
+    color-mix(in srgb, var(--lose-color), transparent 10%);
+}
+
+#end-dialog[open].lose #end-text {
+  color: var(--lose-color-light);
+  fill: var(--lose-color-light);
+}
+
+#end-dialog[open].lose #play-again-btn {
+  background-color: var(--lose-color);
+}
+
+#end-dialog[open].lose #play-again-btn:hover {
+  background-color: var(--lose-color-light);
+}

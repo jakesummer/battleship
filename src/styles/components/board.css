@@ -1,0 +1,121 @@
+#human-game-board,
+#enemy-game-board {
+  background-color: var(--surface-1-color);
+  padding: 1.5rem 2rem;
+  border: 1.5px solid var(--surface-1-color-outline);
+}
+
+.board-heading {
+  font-size: 1.5rem;
+  margin-bottom: 0.7rem;
+}
+
+#human-game-board .board-heading {
+  color: var(--human-color);
+}
+
+#enemy-game-board .board-heading {
+  color: var(--enemy-color);
+}
+
+.game-board {
+  height: 70vh;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+  gap: 0.1rem;
+  padding: 1.5px;
+}
+
+.grid {
+  display: grid;
+  place-items: center;
+}
+
+#human-game-board .game-board {
+  border: 30px solid var(--surface-2-color);
+  outline: 1.5px solid var(--surface-1-color);
+}
+
+#human-game-board .grid {
+  background-color: var(--surface-2-color);
+}
+
+#enemy-game-board .grid {
+  background-color: var(--surface-1-color);
+}
+
+#enemy-game-board .game-board {
+  background-color: var(--surface-1-color-outline);
+  border: 30px solid var(--surface-1-color);
+  outline: 1px solid var(--surface-1-color-outline);
+}
+
+#enemy-game-board .grid:not(.hit):not(.miss):hover {
+  background-color: var(--surface-2-color-hover);
+}
+
+.ship {
+  background-color: var(--ship-color-outline);
+}
+
+.ship.x {
+  border-block: 1px solid var(--ship-color);
+  width: 100%;
+  height: 35%;
+}
+
+.ship.y {
+  border-inline: 1px solid var(--ship-color);
+  width: 35%;
+  height: 100%;
+}
+
+.grid {
+  position: relative;
+}
+
+.miss::after,
+.hit::after {
+  content: "";
+  position: absolute;
+}
+
+.miss::after {
+  width: 25%;
+  height: 25%;
+  background-color: var(--miss-color);
+  border-radius: 50%;
+}
+
+#enemy-game-board .hit:not(.sunk)::after {
+  width: 30%;
+  height: 30%;
+  background-color: var(--hit-color);
+  border: 1px solid var(--hit-color-light);
+  --webkit-box-shadow: 0px 0px 21px 6px rgba(211, 152, 143, 0.4);
+  --moz-box-shadow: 0px 0px 21px 6px rgba(211, 152, 143, 0.4);
+  box-shadow: 0px 0px 21px 6px rgba(211, 152, 143, 0.4);
+}
+
+#human-game-board .hit:not(.sunk)::after {
+  width: 50%;
+  height: 50%;
+  border: 2.5px solid var(--hit-color-light);
+  transform: rotate(45deg);
+}
+
+.grid.sunk {
+  background-color: var(--hit-color) !important;
+}
+
+.hit.sunk::after {
+  content: "";
+  width: 100%;
+  height: 100%;
+  mask-image: url("../../assets/imgs/sunk.svg");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  background-color: var(--hit-color-light);
+}

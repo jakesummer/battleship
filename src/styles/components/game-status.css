@@ -1,0 +1,11 @@
+#game-status {
+  align-self: center;
+  color: var(--primary-color);
+  padding: 1rem 2rem;
+  width: 35%;
+  background-color: var(--surface-1-color);
+  border-top: 1px solid var(--surface-1-color-outline);
+  border-bottom: 1px solid var(--surface-1-color-outline);
+  text-transform: uppercase;
+  text-align: center;
+}

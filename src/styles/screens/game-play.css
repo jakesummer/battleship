@@ -1,0 +1,12 @@
+.boards {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+#game-screen {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}

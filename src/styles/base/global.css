@@ -1,0 +1,42 @@
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("../../assets/fonts/JetBrainsMono.woff2") format("woff2-variations"),
+    url("../../assets/fonts/JetBrainsMono.woff") format("woff-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --primary-color: #00ff41;
+  --primary-color-light: #50fd7b;
+  --surface-0-color: #0c160a;
+  --surface-1-color: #141e12;
+  --surface-1-color-outline: #3b4c37;
+  --surface-2-color: #071106;
+  --surface-2-color-hover: #1d361b;
+  --surface-3-color: #22321e;
+  --human-color: #97cbff;
+  --ship-color: #97cbff;
+  --ship-color-outline: #405b6a;
+  --enemy-color: #faa397;
+  --miss-color: #465243;
+  --hit-color: #7f0b0c;
+  --hit-color-light: #d3988f;
+  --lose-color: #ad393b;
+  --lose-color-light: #d06466;
+  --font:
+    "JetBrains Mono", monospace, system-ui, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+body {
+  height: 100vh;
+  background-color: var(--surface-0-color);
+  font-family: var(--font);
+  background-image:
+    linear-gradient(to right, var(--surface-1-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--surface-1-color) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
