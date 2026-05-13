@@ -13,28 +13,8 @@ export default (function displayManager() {
   const humanBoard = gameManger.humanBoard;
   const enemyBoard = gameManger.enemyBoard;
 
-  // Temp code for pre determined coordinates of ships
-  humanBoard.placeShip("destroyer", 0, 0, "x");
-  enemyBoard.placeShip("destroyer", 0, 0, "x");
-
   let isGameOver = false;
   let typedStatus = null;
-
-  const newGrid = (row, col, val = null) => {
-    const grid = document.createElement("div");
-    grid.classList.add("grid");
-    grid.dataset.row = row;
-    grid.dataset.col = col;
-
-    if (val !== null) {
-      const ship = document.createElement("div");
-      ship.classList.add("ship");
-      ship.classList.add(val.axis);
-      grid.appendChild(ship);
-    }
-
-    return grid;
-  };
 
   const updateStatusText = (text) => {
     if (isGameOver) return;
@@ -161,6 +141,22 @@ export default (function displayManager() {
     updateStatusText("Awaiting Attack...");
   };
 
+  const newGrid = (row, col, val = null) => {
+    const grid = document.createElement("div");
+    grid.classList.add("grid");
+    grid.dataset.row = row;
+    grid.dataset.col = col;
+
+    if (val !== null) {
+      const ship = document.createElement("div");
+      ship.classList.add("ship");
+      ship.classList.add(val.axis);
+      grid.appendChild(ship);
+    }
+
+    return grid;
+  };
+
   const renderHumanBoard = () => {
     humanBoard.board.forEach((row, rowIdx) => {
       row.forEach((col, colIdx) => {
@@ -179,5 +175,5 @@ export default (function displayManager() {
     });
   };
 
-  return { init, renderHumanBoard, renderEnemyBoard };
+  return { init, renderHumanBoard, renderEnemyBoard, newGrid };
 })();
