@@ -21,21 +21,10 @@ export default class GameBoard {
     const ship = this.ships[shipName];
 
     if (!ship) throw new TypeError(`"${shipName}" is not a valid ship!`);
-    this.#verifyCoordinates(row, col);
+    this.verifyCoordinates(row, col, shipName, axis);
 
     const rowStep = axis === "y" ? 1 : 0;
     const colStep = axis === "x" ? 1 : 0;
-
-    for (let i = 0; i < ship.length; i++) {
-      const currRow = row + i * rowStep;
-      const currCol = col + i * colStep;
-
-      if (currRow > 9 || currCol > 9)
-        throw new RangeError("Ship placement out of range!");
-
-      if (this.board[currRow][currCol])
-        throw new Error(`Ship already placed at [${currRow},${currCol}]`);
-    }
 
     for (let i = 0; i < ship.length; i++) {
       const currRow = row + i * rowStep;
@@ -47,7 +36,12 @@ export default class GameBoard {
   }
 
   receiveAttack(row, col) {
-    if (!this.#verifyCoordinates(row, col)) return null;
+    this.verifyCoordinates();
+    if (
+      this.missedShots.includes(this.#coords(row, col)) ||
+      this.hits.includes(this.#coords(row, col))
+    )
+      return null;
 
     const shipName = this.board[row][col]?.shipName;
 
@@ -79,15 +73,35 @@ export default class GameBoard {
     return false;
   }
 
-  #coords(row, col) {
-    return `${row},${col}`;
+  verifyCoordinates(row, col, shipName = null, axis = null) {
+    if (row > 9 || row < 0 || col > 9 || col < 0)
+      throw new RangeError("Invalid Row / Column!");
+
+    if (shipName) {
+      const requiredCoords = [];
+
+      const ship = this.ships[shipName];
+      const rowStep = axis === "y" ? 1 : 0;
+      const colStep = axis === "x" ? 1 : 0;
+
+      for (let i = 0; i < ship.length; i++) {
+        const currRow = row + i * rowStep;
+        const currCol = col + i * colStep;
+
+        if (currRow > 9 || currCol > 9)
+          throw new RangeError("Ship placement out of range!");
+
+        if (this.board[currRow][currCol])
+          throw new Error(`Ship already placed at [${currRow},${currCol}]`);
+
+        requiredCoords.push([currRow, currCol]);
+      }
+      return requiredCoords;
+    }
   }
 
-  #verifyCoordinates(row, col) {
-    if (row > 9 || row < 0 || col > 9 || col < 0) return false;
-    if (this.missedShots.includes(this.#coords(row, col))) return false;
-    if (this.hits.includes(this.#coords(row, col))) return false;
-    return true;
+  #coords(row, col) {
+    return `${row},${col}`;
   }
 
   #getCoordsOfShip(shipName) {
