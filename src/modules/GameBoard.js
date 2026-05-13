@@ -11,6 +11,7 @@ export default class GameBoard {
     destroyer: new Ship(2),
   };
 
+  placedShips = [];
   sunkShips = [];
 
   hits = [];
@@ -41,6 +42,8 @@ export default class GameBoard {
       const currCol = col + i * colStep;
       this.board[currRow][currCol] = { shipName, axis };
     }
+
+    this.placedShips.push(shipName);
   }
 
   receiveAttack(row, col) {
@@ -72,7 +75,7 @@ export default class GameBoard {
   }
 
   allShipsSunk() {
-    if (Object.keys(this.ships).length === this.sunkShips.length) return true;
+    if (this.placedShips.length === this.sunkShips.length) return true;
     return false;
   }
 
