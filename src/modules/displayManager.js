@@ -16,6 +16,47 @@ export default (function displayManager() {
   let isGameOver = false;
   let typedStatus = null;
 
+  const init = () => {
+    renderHumanBoard();
+    renderEnemyBoard();
+
+    updateStatusText("Awaiting Attack...");
+
+    let isProcessing = false;
+    enemyBoardDiv.addEventListener("click", async (e) => {
+      const grid = e.target;
+      if (
+        grid.matches(":not(.grid), .hit, .miss") ||
+        isProcessing ||
+        isGameOver
+      )
+        return;
+
+      isProcessing = true;
+
+      await updateStatusText("Attacking Enemy Waters...");
+      const { row, col } = grid.dataset;
+      const result = gameManger.humanTurn(row, col);
+
+      if (result !== null) {
+        if (result.sunk) {
+          handleSunkShip(result);
+          await updateStatusText(`Enemy ${result.shipName} sunk!`);
+          checkGameOver();
+        } else {
+          await updateGrid(result, row, col);
+        }
+
+        gameManger.changeCurrentPlayer();
+        await handleEnemyTurn();
+      }
+
+      isProcessing = false;
+    });
+
+    endDialog.addEventListener("cancel", (e) => e.preventDefault());
+  };
+
   const updateStatusText = (text) => {
     if (isGameOver) return;
 
@@ -85,44 +126,6 @@ export default (function displayManager() {
     });
   };
 
-  const init = () => {
-    updateStatusText("Awaiting Attack...");
-
-    let isProcessing = false;
-    enemyBoardDiv.addEventListener("click", async (e) => {
-      const grid = e.target;
-      if (
-        grid.matches(":not(.grid), .hit, .miss") ||
-        isProcessing ||
-        isGameOver
-      )
-        return;
-
-      isProcessing = true;
-
-      await updateStatusText("Attacking Enemy Waters...");
-      const { row, col } = grid.dataset;
-      const result = gameManger.humanTurn(row, col);
-
-      if (result !== null) {
-        if (result.sunk) {
-          handleSunkShip(result);
-          await updateStatusText(`Enemy ${result.shipName} sunk!`);
-          checkGameOver();
-        } else {
-          await updateGrid(result, row, col);
-        }
-
-        gameManger.changeCurrentPlayer();
-        await handleEnemyTurn();
-      }
-
-      isProcessing = false;
-    });
-
-    endDialog.addEventListener("cancel", (e) => e.preventDefault());
-  };
-
   const handleEnemyTurn = async () => {
     if (isGameOver) return;
 
@@ -175,5 +178,5 @@ export default (function displayManager() {
     });
   };
 
-  return { init, renderHumanBoard, renderEnemyBoard, newGrid };
+  return { init, newGrid };
 })();

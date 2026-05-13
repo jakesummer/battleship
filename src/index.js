@@ -11,5 +11,3 @@ import placementManager from "./modules/placementManager.js";
 
 placementManager.init();
 displayManager.init();
-displayManager.renderHumanBoard();
-displayManager.renderEnemyBoard();
