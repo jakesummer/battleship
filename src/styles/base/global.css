@@ -8,6 +8,16 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Hanken Grotesk";
+  src:
+    url("../../assets/fonts/HankenGrotesk.woff2") format("woff2-variations"),
+    url("../../assets/fonts/HankenGrotesk.woff") format("woff-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --primary-color: #00ff41;
   --primary-color-light: #50fd7b;
@@ -31,15 +41,18 @@
   --error-color: #600608;
   --error-color-dark: #500807;
   --error-color-light: #ffb4aa;
-  --font:
+  --JetBrains-Mono:
     "JetBrains Mono", monospace, system-ui, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --Hanken-Grotesk:
+    "Hanken Grotesk", monospace, system-ui, "Segoe UI", Roboto, Helvetica,
     Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 }
 
 body {
   height: 100vh;
   background-color: var(--surface-0-color);
-  font-family: var(--font);
+  font-family: var(--JetBrains-Mono);
   background-image:
     linear-gradient(to right, var(--surface-1-color) 1px, transparent 1px),
     linear-gradient(to bottom, var(--surface-1-color) 1px, transparent 1px);
