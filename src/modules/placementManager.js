@@ -8,6 +8,7 @@ export default (function placementManager() {
 
   const humanBoard = gameManager.humanBoard;
 
+  const numOfShipsToPlace = Object.keys(humanBoard.ships).length;
   let hoveredGrid;
   let currAxis = "x";
   let currShip = "carrier";
@@ -28,6 +29,12 @@ export default (function placementManager() {
       const grid = e.target.closest(".grid");
       if (!grid) return;
       placeShip(grid);
+    });
+
+    shipSelector.addEventListener("click", (e) => {
+      const btn = e.target.closest(".ship-selector-btn:not(.placed)");
+      if (!btn) return;
+      changeShip(btn.dataset.ship);
     });
 
     rotateBtn.addEventListener("click", () => {
@@ -81,6 +88,12 @@ export default (function placementManager() {
     });
   };
 
+  const getShipSelectorBtn = (shipName) => {
+    return document.querySelector(
+      `.ship-selector-btn[data-ship="${shipName}"]`,
+    );
+  };
+
   const addHoverStyle = (grid) => {
     const row = Number(grid.dataset.row);
     const col = Number(grid.dataset.col);
@@ -123,6 +136,30 @@ export default (function placementManager() {
       const ship = displayManager.newShipDiv(currAxis);
       grid.appendChild(ship);
     });
+
+    const selectedShip = getShipSelectorBtn(currShip);
+    selectedShip.classList.add("placed");
+    selectedShip.querySelector(".ship-length").textContent = "Deployed";
+
+    if (humanBoard.placedShips.length != numOfShipsToPlace) {
+      for (const shipName in humanBoard.ships) {
+        const shipSelectorBtn = getShipSelectorBtn(shipName);
+        if (!shipSelectorBtn.matches(".selected, .placed")) {
+          changeShip(shipName);
+          return;
+        }
+      }
+    }
+  };
+
+  const changeShip = (shipName) => {
+    document
+      .querySelector(".ship-selector-btn.selected")
+      .classList.remove("selected");
+
+    getShipSelectorBtn(shipName).classList.add("selected");
+
+    currShip = shipName;
   };
 
   return { init };
