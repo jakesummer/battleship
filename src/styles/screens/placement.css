@@ -12,19 +12,122 @@
   transform: scale(110%);
 }
 
-.side-container {
+#ship-selector {
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+  gap: 1rem;
+  width: 100%;
+  height: 68%;
+  background-color: var(--surface-1-color);
+  border: 1px solid var(--surface-1-color-outline);
+  padding: 1rem;
+}
+
+.ship-selector-heading {
+  --spacer: 0.9rem;
+  font-family: var(--Hanken-Grotesk);
+  color: var(--surface-1-color-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5ch;
+  position: relative;
+  margin-left: var(--spacer);
+}
+
+.ship-selector-heading::before {
+  content: "";
+  width: 0.25rem;
+  height: 1rem;
+  background-color: var(--primary-color-light);
+  position: absolute;
+  left: calc(var(--spacer) * -1);
+  bottom: 10%;
+}
+
+.ship-selector-btn {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  padding: 0 1rem;
+  align-items: center;
+  background-color: transparent;
+  color: var(--surface-1-color-text);
+  border: 1px solid var(--surface-1-color-outline);
+}
+
+.ship-selector-btn:not(.selected, .placed):hover {
+  background-color: var(--surface-2-color-hover);
+}
+
+.ship-name,
+.ship-length {
+  align-self: end;
+}
+
+.ship-name {
+  justify-self: start;
+  text-transform: capitalize;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.ship-length {
+  justify-self: end;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.ship-selector-display {
+  display: flex;
+  gap: 0.3rem;
+  width: 100%;
+  height: 100%;
+  grid-column: span 2;
+}
+
+.ship-selector-display div {
+  width: 100%;
+  height: 35%;
+  align-self: center;
+  background-color: #596654;
+}
+
+.ship-selector-btn.selected {
+  outline: 2px solid var(--primary-color);
+  box-shadow: 0px 0px 13px 0px
+    color-mix(in srgb, var(--primary-color), transparent 10%);
+}
+
+.ship-selector-btn.placed {
+  filter: brightness(50%);
+}
+
+.ship-selector-btn.selected .ship-name,
+.ship-selector-btn.selected .ship-length {
+  color: var(--primary-color);
+}
+
+.ship-selector-btn.selected .ship-selector-display div {
+  background-color: var(--primary-color);
+}
+
+.btn-container {
   display: flex;
   flex-direction: column;
 }
 
-#placement-screen button {
+.btn-container button {
   padding: 1rem;
   display: flex;
   gap: 0.8rem;
   font-size: 1.5rem;
 }
 
-#placement-screen button svg {
+.btn-container button svg {
   width: 1.3em;
 }
 

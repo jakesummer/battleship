@@ -24,13 +24,14 @@
   display: grid;
   grid-template-columns: repeat(10, 1fr);
   grid-template-rows: repeat(10, 1fr);
-  gap: 0.1rem;
+  gap: 2px;
   padding: 1.5px;
 }
 
 .grid {
   display: grid;
   place-items: center;
+  position: relative;
 }
 
 .inactive-board.game-board {
@@ -74,10 +75,6 @@
   border-inline: 1px solid var(--ship-color);
   width: 35%;
   height: 100%;
-}
-
-.grid {
-  position: relative;
 }
 
 .miss::after,
