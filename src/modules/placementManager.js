@@ -26,7 +26,14 @@ export default (function placementManager() {
       if (!grid || grid === hoveredGrid || currShip === null) return;
       hoveredGrid = grid;
       addHoverStyle(grid);
-      grid.addEventListener("mouseleave", () => removeHoverStyle());
+      grid.addEventListener(
+        "mouseleave",
+        () => {
+          hoveredGrid = null;
+          removeHoverStyle();
+        },
+        { once: true },
+      );
     });
 
     placementBoard.addEventListener("click", (e) => {
