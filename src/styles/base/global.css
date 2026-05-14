@@ -25,12 +25,12 @@
   --secondary-color-light: #5dbff8;
   --surface-0-color: #0c160a;
   --surface-1-color: #141e12;
-  --surface-1-color-dark: #172115;
+  --surface-1-color-light: #596654;
   --surface-1-color-text: #dae6d2;
   --surface-1-color-outline: #3b4c37;
   --surface-1-color-outline-dark: #1d291b;
+  --surface-1-color-hover: #1d361b;
   --surface-2-color: #071106;
-  --surface-2-color-hover: #1d361b;
   --surface-3-color: #22321e;
   --human-color: #97cbff;
   --ship-color: #97cbff;
@@ -60,4 +60,8 @@ body {
     linear-gradient(to right, var(--surface-1-color) 1px, transparent 1px),
     linear-gradient(to bottom, var(--surface-1-color) 1px, transparent 1px);
   background-size: 64px 64px;
+}
+
+.hidden-screen {
+  display: none !important;
 }

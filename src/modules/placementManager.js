@@ -2,9 +2,12 @@ import gameManager from "./gameManager.js";
 import displayManager from "./displayManager.js";
 
 export default (function placementManager() {
+  const placementScreen = document.getElementById("placement-screen");
+  const gameScreen = document.getElementById("game-screen");
   const placementBoard = document.getElementById("placement-board");
   const rotateBtn = document.getElementById("rotate-btn");
   const shipSelector = document.getElementById("ship-selector");
+  const startBtn = document.getElementById("start-btn");
 
   const humanBoard = gameManager.humanBoard;
 
@@ -19,7 +22,7 @@ export default (function placementManager() {
 
     placementBoard.addEventListener("mouseover", (e) => {
       const grid = e.target.closest(".grid");
-      if (!grid || grid === hoveredGrid) return;
+      if (!grid || grid === hoveredGrid || currShip === null) return;
       hoveredGrid = grid;
       addHoverStyle(grid);
       grid.addEventListener("mouseleave", () => removeHoverStyle());
@@ -39,6 +42,12 @@ export default (function placementManager() {
 
     rotateBtn.addEventListener("click", () => {
       currAxis = currAxis === "x" ? "y" : "x";
+    });
+
+    startBtn.addEventListener("click", () => {
+      placementScreen.classList.add("hidden-screen");
+      displayManager.init();
+      gameScreen.classList.remove("hidden-screen");
     });
   };
 
@@ -92,6 +101,10 @@ export default (function placementManager() {
     return document.querySelector(
       `.ship-selector-btn[data-ship="${shipName}"]`,
     );
+  };
+
+  const getSelectedShipSelectorBtn = () => {
+    return document.querySelector(".ship-selector-btn.selected");
   };
 
   const addHoverStyle = (grid) => {
@@ -149,13 +162,15 @@ export default (function placementManager() {
           return;
         }
       }
+    } else {
+      currShip = null;
+      getSelectedShipSelectorBtn().classList.remove("selected");
+      startBtn.disabled = false;
     }
   };
 
   const changeShip = (shipName) => {
-    document
-      .querySelector(".ship-selector-btn.selected")
-      .classList.remove("selected");
+    getSelectedShipSelectorBtn().classList.remove("selected");
 
     getShipSelectorBtn(shipName).classList.add("selected");
 

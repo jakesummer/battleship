@@ -25,14 +25,12 @@
   gap: 1rem;
 }
 
-#play-again-btn {
-  width: 25rem;
-  height: 5rem;
+#play-again-btn,
+.primary-btn {
+  color: black;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  font-size: 1.3rem;
   text-transform: uppercase;
   letter-spacing: 0.8ch;
   font-weight: 900;
@@ -40,11 +38,19 @@
   outline: none;
 }
 
+#play-again-btn {
+  width: 25rem;
+  height: 5rem;
+  gap: 1rem;
+  font-size: 1.3rem;
+}
+
 #play-again-btn:hover {
   cursor: pointer;
 }
 
-#end-dialog[open].win {
+#end-dialog[open].win,
+.primary-btn {
   border-color: var(--primary-color-light);
   box-shadow: 0px 0px 22px 0px
     color-mix(in srgb, var(--primary-color), transparent 10%);
@@ -55,11 +61,13 @@
   fill: var(--primary-color-light);
 }
 
-#end-dialog[open].win #play-again-btn {
+#end-dialog[open].win #play-again-btn,
+.primary-btn {
   background-color: var(--primary-color);
 }
 
-#end-dialog[open].win #play-again-btn:hover {
+#end-dialog[open].win #play-again-btn:hover,
+.primary-btn:hover {
   background-color: var(--primary-color-light);
 }
 

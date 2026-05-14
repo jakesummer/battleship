@@ -59,7 +59,7 @@
 }
 
 .ship-selector-btn:not(.selected, .placed):hover {
-  background-color: var(--surface-2-color-hover);
+  background-color: var(--surface-1-color-hover);
 }
 
 .ship-name,
@@ -93,7 +93,7 @@
   width: 100%;
   height: 35%;
   align-self: center;
-  background-color: #596654;
+  background-color: var(--surface-1-color-light);
 }
 
 .ship-selector-btn.selected {
@@ -118,6 +118,7 @@
 .btn-container {
   display: flex;
   flex-direction: column;
+  gap: 3rem;
 }
 
 .btn-container button {
@@ -146,4 +147,14 @@
 
 #rotate-btn:hover:active {
   background-color: var(--secondary-color-light);
+}
+
+#start-btn:disabled {
+  box-shadow: none;
+  color: var(--surface-1-color-light);
+  background-color: var(--surface-1-color);
+}
+
+#start-btn {
+  font-size: 1.3rem;
 }

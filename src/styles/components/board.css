@@ -57,7 +57,7 @@
   .grid:not(.hit):not(.miss):not(.valid-placement):not(
     .invalid-placement
   ):hover {
-  background-color: var(--surface-2-color-hover);
+  background-color: var(--surface-1-color-hover);
 }
 
 .ship {

@@ -164,6 +164,10 @@ export default (function displayManager() {
   };
 
   const renderHumanBoard = () => {
+    Array.from(humanBoardDiv.children).forEach((grid) => {
+      grid.remove();
+    });
+
     humanBoard.board.forEach((row, rowIdx) => {
       row.forEach((col, colIdx) => {
         humanBoardDiv.appendChild(
@@ -174,6 +178,10 @@ export default (function displayManager() {
   };
 
   const renderEnemyBoard = () => {
+    Array.from(enemyBoardDiv.children).forEach((grid) => {
+      grid.remove();
+    });
+
     enemyBoard.board.forEach((row, rowIdx) => {
       row.forEach((col, colIdx) => {
         enemyBoardDiv.appendChild(newGrid(rowIdx, colIdx));
