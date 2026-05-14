@@ -8,6 +8,7 @@ export default (function placementManager() {
   const rotateBtn = document.getElementById("rotate-btn");
   const shipSelector = document.getElementById("ship-selector");
   const startBtn = document.getElementById("start-btn");
+  const randomPlacementBtn = document.getElementById("random-placement-btn");
 
   const humanBoard = gameManager.humanBoard;
 
@@ -44,12 +45,20 @@ export default (function placementManager() {
       currAxis = currAxis === "x" ? "y" : "x";
     });
 
-    startBtn.addEventListener("click", () => {
-      placeRandomShips(gameManager.enemyBoard);
-      displayManager.init();
-      placementScreen.classList.add("hidden-screen");
-      gameScreen.classList.remove("hidden-screen");
+    startBtn.addEventListener("click", () => startGame());
+
+    randomPlacementBtn.addEventListener("click", () => {
+      humanBoard.clearBoard();
+      placeRandomShips(humanBoard);
+      startGame();
     });
+  };
+
+  const startGame = () => {
+    placeRandomShips(gameManager.enemyBoard);
+    displayManager.init();
+    placementScreen.classList.add("hidden-screen");
+    gameScreen.classList.remove("hidden-screen");
   };
 
   const renderBoard = () => {

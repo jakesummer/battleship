@@ -100,6 +100,10 @@ export default class GameBoard {
     }
   }
 
+  clearBoard() {
+    this.board = Array.from({ length: 10 }, () => new Array(10).fill(null));
+  }
+
   #coords(row, col) {
     return `${row},${col}`;
   }
