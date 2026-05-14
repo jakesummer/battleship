@@ -1,8 +1,10 @@
 export default class Ship {
+  shipName;
   length;
   hits = 0;
 
-  constructor(length) {
+  constructor(shipName, length) {
+    this.shipName = shipName;
     this.length = length;
   }
 

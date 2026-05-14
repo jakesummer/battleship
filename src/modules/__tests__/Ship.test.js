@@ -3,7 +3,11 @@ import Ship from "../Ship";
 let ship;
 
 beforeEach(() => {
-  ship = new Ship(1);
+  ship = new Ship("Test Ship", 1);
+});
+
+test("shipName is 'Test Ship'", () => {
+  expect(ship.shipName).toBe("Test Ship");
 });
 
 test("hit() decreases hit count by 1", () => {
