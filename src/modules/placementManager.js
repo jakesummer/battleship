@@ -3,10 +3,11 @@ import displayManager from "./displayManager.js";
 
 export default (function placementManager() {
   const placementBoard = document.getElementById("placement-board");
+  const rotateBtn = document.getElementById("rotate-btn");
+
   const humanBoard = gameManager.humanBoard;
 
   let hoveredGrid;
-
   let currAxis = "x";
 
   const init = () => {
@@ -24,6 +25,10 @@ export default (function placementManager() {
       const grid = e.target.closest(".grid");
       if (!grid) return;
       placeShip(grid);
+    });
+
+    rotateBtn.addEventListener("click", () => {
+      currAxis = currAxis === "x" ? "y" : "x";
     });
   };
 

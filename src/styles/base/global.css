@@ -11,6 +11,8 @@
 :root {
   --primary-color: #00ff41;
   --primary-color-light: #50fd7b;
+  --secondary-color: #05a1fd;
+  --secondary-color-light: #5dbff8;
   --surface-0-color: #0c160a;
   --surface-1-color: #141e12;
   --surface-1-color-outline: #3b4c37;
