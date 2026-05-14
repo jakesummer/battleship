@@ -83,9 +83,7 @@ export default (function displayManager() {
       grid.classList.add("hit");
       grid.classList.add("sunk");
       if (player === "enemy") {
-        const shipDiv = document.createElement("div");
-        shipDiv.classList.add("ship");
-        shipDiv.classList.add(axis);
+        const shipDiv = newShipDiv(axis);
         grid.appendChild(shipDiv);
       }
     } else {
@@ -150,14 +148,19 @@ export default (function displayManager() {
     grid.dataset.row = row;
     grid.dataset.col = col;
 
-    if (val !== null) {
-      const ship = document.createElement("div");
-      ship.classList.add("ship");
-      ship.classList.add(val.axis);
+    if (val !== null && gameManger.getCurrentPlayer() === "human") {
+      const ship = newShipDiv(val.axis);
       grid.appendChild(ship);
     }
 
     return grid;
+  };
+
+  const newShipDiv = (axis) => {
+    const shipDiv = document.createElement("div");
+    shipDiv.classList.add("ship");
+    shipDiv.classList.add(axis);
+    return shipDiv;
   };
 
   const renderHumanBoard = () => {
@@ -178,5 +181,5 @@ export default (function displayManager() {
     });
   };
 
-  return { init, newGrid };
+  return { init, newGrid, newShipDiv };
 })();
