@@ -148,7 +148,7 @@ export default (function displayManager() {
     grid.dataset.row = row;
     grid.dataset.col = col;
 
-    if (val !== null && gameManger.getCurrentPlayer() === "human") {
+    if (val !== null) {
       const ship = newShipDiv(val.axis);
       grid.appendChild(ship);
     }

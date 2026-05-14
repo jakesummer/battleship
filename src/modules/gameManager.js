@@ -46,6 +46,7 @@ export default (function gameManager() {
   };
 
   return {
+    getRandomGridCoords,
     changeCurrentPlayer,
     getCurrentPlayer,
     humanTurn,

@@ -45,8 +45,9 @@ export default (function placementManager() {
     });
 
     startBtn.addEventListener("click", () => {
-      placementScreen.classList.add("hidden-screen");
+      placeRandomShips(gameManager.enemyBoard);
       displayManager.init();
+      placementScreen.classList.add("hidden-screen");
       gameScreen.classList.remove("hidden-screen");
     });
   };
@@ -175,6 +176,23 @@ export default (function placementManager() {
     getShipSelectorBtn(shipName).classList.add("selected");
 
     currShip = shipName;
+  };
+
+  const placeRandomShips = (board) => {
+    for (const shipName in board.ships) {
+      let success = false;
+      while (!success) {
+        try {
+          const row = gameManager.getRandomGridCoords();
+          const col = gameManager.getRandomGridCoords();
+          const axis = Math.round(Math.random()) === 0 ? "x" : "y";
+          board.placeShip(shipName, row, col, axis);
+          success = true;
+        } catch {
+          success = false;
+        }
+      }
+    }
   };
 
   return { init };
