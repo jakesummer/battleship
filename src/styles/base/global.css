@@ -26,6 +26,9 @@
   --hit-color-light: #d3988f;
   --lose-color: #ad393b;
   --lose-color-light: #d06466;
+  --error-color: #600608;
+  --error-color-dark: #500807;
+  --error-color-light: #ffb4aa;
   --font:
     "JetBrains Mono", monospace, system-ui, "Segoe UI", Roboto, Helvetica,
     Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
