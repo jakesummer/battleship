@@ -8,6 +8,8 @@ export default (function gameManager() {
 
   let currentPlayer = human;
 
+  const resetCurrentPlayer = () => (currentPlayer = human);
+
   const getRandomGridCoords = () => {
     return Math.floor(Math.random() * (9 - 0 + 1)) + 0;
   };
@@ -46,6 +48,7 @@ export default (function gameManager() {
   };
 
   return {
+    resetCurrentPlayer,
     getRandomGridCoords,
     changeCurrentPlayer,
     getCurrentPlayer,

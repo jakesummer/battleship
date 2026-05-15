@@ -7,6 +7,7 @@ export default (function placementManager() {
   const placementBoard = document.getElementById("placement-board");
   const rotateBtn = document.getElementById("rotate-btn");
   const shipSelector = document.getElementById("ship-selector");
+  const shipSelectorHeading = document.querySelector(".ship-selector-heading");
   const startBtn = document.getElementById("start-btn");
   const randomPlacementBtn = document.getElementById("random-placement-btn");
 
@@ -18,8 +19,7 @@ export default (function placementManager() {
   let currShip = "carrier";
 
   const init = () => {
-    renderBoard();
-    renderShipSelector();
+    loadDisplay();
 
     placementBoard.addEventListener("mouseover", (e) => {
       const grid = e.target.closest(".grid");
@@ -63,9 +63,20 @@ export default (function placementManager() {
 
   const startGame = () => {
     placeRandomShips(gameManager.enemyBoard);
+    gameManager.resetCurrentPlayer();
     displayManager.init();
     placementScreen.classList.add("hidden-screen");
     gameScreen.classList.remove("hidden-screen");
+  };
+
+  const loadDisplay = () => {
+    displayManager.clearChildren(placementBoard);
+    displayManager.clearChildren(shipSelector, [shipSelectorHeading]);
+    currShip = "carrier";
+    renderBoard();
+    renderShipSelector();
+    gameScreen.classList.add("hidden-screen");
+    placementScreen.classList.remove("hidden-screen");
   };
 
   const renderBoard = () => {
@@ -211,5 +222,5 @@ export default (function placementManager() {
     }
   };
 
-  return { init };
+  return { init, loadDisplay };
 })();

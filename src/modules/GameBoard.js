@@ -102,6 +102,11 @@ export default class GameBoard {
 
   clearBoard() {
     this.board = Array.from({ length: 10 }, () => new Array(10).fill(null));
+    this.placedShips = [];
+    this.sunkShips = [];
+    this.hits = [];
+    this.missedShots = [];
+    for (const ship of Object.values(this.ships)) ship.hits = 0;
   }
 
   #coords(row, col) {

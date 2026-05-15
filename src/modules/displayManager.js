@@ -1,4 +1,5 @@
 import gameManger from "./gameManager.js";
+import placementManager from "./placementManager.js";
 import Typed from "typed.js";
 
 export default (function displayManager() {
@@ -55,6 +56,15 @@ export default (function displayManager() {
     });
 
     endDialog.addEventListener("cancel", (e) => e.preventDefault());
+
+    playAgainBtn.addEventListener("click", () => {
+      if (!isGameOver) return;
+      humanBoard.clearBoard();
+      enemyBoard.clearBoard();
+      placementManager.loadDisplay();
+      endDialog.close();
+      isGameOver = false;
+    });
   };
 
   const updateStatusText = (text) => {
@@ -163,11 +173,15 @@ export default (function displayManager() {
     return shipDiv;
   };
 
-  const renderHumanBoard = () => {
-    Array.from(humanBoardDiv.children).forEach((grid) => {
-      grid.remove();
+  const clearChildren = (parent, exclusionList = []) => {
+    Array.from(parent.children).forEach((child) => {
+      if (exclusionList.includes(child)) return;
+      child.remove();
     });
+  };
 
+  const renderHumanBoard = () => {
+    clearChildren(humanBoardDiv);
     humanBoard.board.forEach((row, rowIdx) => {
       row.forEach((col, colIdx) => {
         humanBoardDiv.appendChild(
@@ -178,9 +192,7 @@ export default (function displayManager() {
   };
 
   const renderEnemyBoard = () => {
-    Array.from(enemyBoardDiv.children).forEach((grid) => {
-      grid.remove();
-    });
+    clearChildren(enemyBoardDiv);
 
     enemyBoard.board.forEach((row, rowIdx) => {
       row.forEach((col, colIdx) => {
@@ -189,5 +201,5 @@ export default (function displayManager() {
     });
   };
 
-  return { init, newGrid, newShipDiv };
+  return { init, newGrid, newShipDiv, clearChildren };
 })();
